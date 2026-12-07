@@ -1,7 +1,7 @@
 export interface FamilyHouse {
   id: 'groom' | 'bride';
   roleLabel: string;
-  parentsNames: string;
+  memberName: string;
   lineageNote: string;
   hometown: string;
 }
@@ -76,14 +76,14 @@ export const WEDDING_DATA: WeddingDetails = {
       {
         id: 'groom',
         roleLabel: 'Groom’s Family',
-        parentsNames: 'Mr. Philip Thomas & Mrs. Jincy Philip',
+        memberName: 'Jibin Philip',
         lineageNote: 'S/o Mr. Philip Thomas & Mrs. Jincy Philip',
         hometown: 'Kizhakkekara (H), Changanassery',
       },
       {
         id: 'bride',
         roleLabel: 'Bride’s Family',
-        parentsNames: 'Mr. Jose Paul & Late Lovely Joseph',
+        memberName: 'Anju Rosmin Jose',
         lineageNote: 'D/o Mr. Jose Paul & Late Lovely Joseph',
         hometown: 'Chundattu (H), Paingottoor P.O',
       },

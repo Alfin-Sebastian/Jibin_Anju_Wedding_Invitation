@@ -265,19 +265,20 @@ export function JourneyStageView({
               <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#7a7369]">
                 {families.houses[0].roleLabel}
               </p>
-              <h3 className="mt-1.5 sm:mt-2 font-serif text-xl sm:text-3xl text-[#3c3a36]">
-                {families.houses[0].parentsNames}
+              <h3 className="mt-1.5 sm:mt-2 font-serif text-2xl sm:text-3xl text-[#3c3a36]">
+                {families.houses[0].memberName}
               </h3>
-              <p className="mt-1 font-serif italic text-xs sm:text-sm text-[#5e5a53]">
+              <p className="mt-1.5 font-serif italic text-sm sm:text-base text-[#4c4944]">
                 {families.houses[0].lineageNote}
               </p>
-              <p className="mt-1 text-xs text-[#7a7369]">{families.houses[0].hometown}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#7a7369]">{families.houses[0].hometown}</p>
             </article>
 
             <div className="relative mx-auto flex h-24 w-24 sm:h-40 sm:w-40 items-center justify-center">
               <img
                 src={assets.botanicalCrest}
-                alt="Botanical olive and rose wedding crest"
+                alt=""
+                aria-hidden="true"
                 referrerPolicy="no-referrer"
                 className="h-full w-full rounded-full object-cover mix-blend-multiply opacity-90"
               />
@@ -292,13 +293,13 @@ export function JourneyStageView({
               <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#7a7369]">
                 {families.houses[1].roleLabel}
               </p>
-              <h3 className="mt-1.5 sm:mt-2 font-serif text-xl sm:text-3xl text-[#3c3a36]">
-                {families.houses[1].parentsNames}
+              <h3 className="mt-1.5 sm:mt-2 font-serif text-2xl sm:text-3xl text-[#3c3a36]">
+                {families.houses[1].memberName}
               </h3>
-              <p className="mt-1 font-serif italic text-xs sm:text-sm text-[#5e5a53]">
+              <p className="mt-1.5 font-serif italic text-sm sm:text-base text-[#4c4944]">
                 {families.houses[1].lineageNote}
               </p>
-              <p className="mt-1 text-xs text-[#7a7369]">{families.houses[1].hometown}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#7a7369]">{families.houses[1].hometown}</p>
             </article>
           </div>
 
