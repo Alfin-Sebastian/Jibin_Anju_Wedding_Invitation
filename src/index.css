@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-parchment: #fbf8f3;
+  --color-limestone: #f3ede2;
+  --color-ink: #3c3a36;
+  --color-ink-muted: #6c675f;
+  --color-gold: #b48f4c;
+  --color-gold-light: #d9bd8a;
+  --color-hairline: #e4ddd0;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #fbf8f3;
+    color: #3c3a36;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(180, 143, 76, 0.22);
+    color: #2c2a27;
+  }
+}
+
+/* Reference-inspired gold shimmer sweep across the preloader lockup */
+@keyframes goldSweep {
+  0% {
+    background-position: -120% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #4c4944 0%,
+    #4c4944 38%,
+    #c6a361 50%,
+    #4c4944 62%,
+    #4c4944 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldSweep 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Smooth ink-reveal fade for stage transitions (compositor-only properties) */
+@keyframes uiReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ui-reveal {
+  animation: uiReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer-text,
+  .ui-reveal {
+    animation: none;
+  }
+  .gold-shimmer-text {
+    color: #4c4944;
+    background: none;
+  }
+}
+
+/* Clean print layout focused on the formal keepsake invitation card */
+@media print {
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #printable-invitation-card,
+  #printable-invitation-card * {
+    visibility: visible;
+  }
+  #printable-invitation-card {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: 640px;
+    box-shadow: none !important;
+  }
+}
